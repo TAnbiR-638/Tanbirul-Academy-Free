@@ -1,9 +1,9 @@
 'use client';
 
 import { useActionState } from 'react';
-import { forgotPasswordAction } from '@/actions/auth';
-import { Alert, Field } from '@/components/ui';
-import { SubmitButton } from '@/components/submit-button';
+import { forgotPasswordAction } from '@frontend/actions/auth';
+import { Alert, Field } from '@frontend/components/ui';
+import { SubmitButton } from '@frontend/components/submit-button';
 
 export function ForgotPasswordForm() {
   const [state, formAction] = useActionState(forgotPasswordAction, null);

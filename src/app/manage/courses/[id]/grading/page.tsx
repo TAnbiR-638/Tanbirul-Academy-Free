@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 
-import { getCourse, getQuizForStaff, listCourseAttempts } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { STAFF_ROLES } from '@/lib/roles';
-import { canManageCourse } from '@/lib/can';
-import { CourseManageTabs } from '@/components/course-manage-tabs';
-import { GradingPanel } from '@/components/grading-panel';
-import { EmptyState, LinkButton, PageHeader, StatCard } from '@/components/ui';
+import { getCourse, getQuizForStaff, listCourseAttempts } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { STAFF_ROLES } from '@shared/roles';
+import { canManageCourse } from '@frontend/lib/can';
+import { CourseManageTabs } from '@frontend/components/course-manage-tabs';
+import { GradingPanel } from '@frontend/components/grading-panel';
+import { EmptyState, LinkButton, PageHeader, StatCard } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Grading' };
 

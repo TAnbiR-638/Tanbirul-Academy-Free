@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 
-import { getAdminStats } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { ROLES } from '@/lib/roles';
-import { LinkButton, PageHeader, SectionTitle, StatCard } from '@/components/ui';
+import { getAdminStats } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { ROLES } from '@shared/roles';
+import { LinkButton, PageHeader, SectionTitle, StatCard } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Admin panel' };
 
 /**
  * Platform statistics. Every number is counted from the
- * rows themselves (src/server/handlers/admin.ts), so the dashboard cannot drift from the database.
+ * rows themselves (backend/handlers/admin.ts), so the dashboard cannot drift from the database.
  */
 export default async function AdminOverviewPage() {
   await requireRole([ROLES.ADMIN]);

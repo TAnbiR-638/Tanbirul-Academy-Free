@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 
-import { getCourseStudentProgress } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { STAFF_ROLES } from '@/lib/roles';
-import { formatDate } from '@/lib/format';
-import { CourseManageTabs } from '@/components/course-manage-tabs';
-import { ProgressBar } from '@/components/progress-bar';
-import { Badge, EmptyState, LinkButton, PageHeader } from '@/components/ui';
-import { canManageCourse } from '@/lib/can';
+import { getCourseStudentProgress } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { STAFF_ROLES } from '@shared/roles';
+import { formatDate } from '@frontend/lib/format';
+import { CourseManageTabs } from '@frontend/components/course-manage-tabs';
+import { ProgressBar } from '@frontend/components/progress-bar';
+import { Badge, EmptyState, LinkButton, PageHeader } from '@frontend/components/ui';
+import { canManageCourse } from '@frontend/lib/can';
 
 export const metadata: Metadata = { title: 'Student progress' };
 

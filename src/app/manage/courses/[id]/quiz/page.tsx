@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 
-import { getCourse, getQuizForStaff } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { STAFF_ROLES } from '@/lib/roles';
-import { canManageCourse } from '@/lib/can';
-import { CourseManageTabs } from '@/components/course-manage-tabs';
-import { QuizEditor } from '@/components/quiz-editor';
-import { PageHeader } from '@/components/ui';
+import { getCourse, getQuizForStaff } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { STAFF_ROLES } from '@shared/roles';
+import { canManageCourse } from '@frontend/lib/can';
+import { CourseManageTabs } from '@frontend/components/course-manage-tabs';
+import { QuizEditor } from '@frontend/components/quiz-editor';
+import { PageHeader } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Course quiz' };
 

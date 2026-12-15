@@ -11,8 +11,8 @@
     "test": "node --test scripts/api.test.mjs && node --test scripts/pages.test.mjs",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts",
-    "db:import": "tsx prisma/import-from-strapi.ts",
+    "db:seed": "tsx backend/prisma/seed.ts",
+    "db:import": "tsx backend/prisma/import-from-strapi.ts",
     "db:studio": "prisma studio"
   },
   "dependencies": {

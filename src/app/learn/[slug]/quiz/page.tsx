@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
-import { getMyCourseProgress, getQuizForStudent } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { ROLES } from '@/lib/roles';
-import { QuizForm } from '@/components/quiz-form';
-import { EmptyState, LinkButton } from '@/components/ui';
+import { getMyCourseProgress, getQuizForStudent } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { ROLES } from '@shared/roles';
+import { QuizForm } from '@frontend/components/quiz-form';
+import { EmptyState, LinkButton } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Course quiz' };
 

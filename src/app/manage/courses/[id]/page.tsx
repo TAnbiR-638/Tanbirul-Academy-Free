@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 
-import { getCourse, getLesson } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { STAFF_ROLES } from '@/lib/roles';
-import { canManageCourse } from '@/lib/can';
-import { deleteCourseAction } from '@/actions/courses';
-import { ActionForm } from '@/components/action-form';
-import { CourseForm } from '@/components/course-form';
-import { CourseManageTabs } from '@/components/course-manage-tabs';
-import { LessonEditor } from '@/components/lesson-editor';
-import { Alert, Card, PageHeader, SectionTitle } from '@/components/ui';
-import type { LessonDetail } from '@/lib/types';
+import { getCourse, getLesson } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { STAFF_ROLES } from '@shared/roles';
+import { canManageCourse } from '@frontend/lib/can';
+import { deleteCourseAction } from '@frontend/actions/courses';
+import { ActionForm } from '@frontend/components/action-form';
+import { CourseForm } from '@frontend/components/course-form';
+import { CourseManageTabs } from '@frontend/components/course-manage-tabs';
+import { LessonEditor } from '@frontend/components/lesson-editor';
+import { Alert, Card, PageHeader, SectionTitle } from '@frontend/components/ui';
+import type { LessonDetail } from '@frontend/lib/types';
 
 export async function generateMetadata({
   params,

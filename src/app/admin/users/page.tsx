@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
-import { listUsers } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { ROLES } from '@/lib/roles';
-import { formatDate } from '@/lib/format';
-import { deleteUserAction } from '@/actions/admin';
-import { ActionForm } from '@/components/action-form';
-import { RoleSelect } from '@/components/role-select';
-import { CreateUserForm } from '@/components/create-user-form';
-import { Badge, Button, EmptyState, PageHeader } from '@/components/ui';
+import { listUsers } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { ROLES } from '@shared/roles';
+import { formatDate } from '@frontend/lib/format';
+import { deleteUserAction } from '@frontend/actions/admin';
+import { ActionForm } from '@frontend/components/action-form';
+import { RoleSelect } from '@frontend/components/role-select';
+import { CreateUserForm } from '@frontend/components/create-user-form';
+import { Badge, Button, EmptyState, PageHeader } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Users & roles' };
 

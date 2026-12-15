@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
-import { listMyEnrollments } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { ROLES } from '@/lib/roles';
-import { CourseCard } from '@/components/course-card';
-import { EmptyState, LinkButton, PageHeader } from '@/components/ui';
+import { listMyEnrollments } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { ROLES } from '@shared/roles';
+import { CourseCard } from '@frontend/components/course-card';
+import { EmptyState, LinkButton, PageHeader } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'My Courses' };
 

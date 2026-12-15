@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { RegisterForm } from '@/components/register-form';
+import { RegisterForm } from '@frontend/components/register-form';
 
 export const metadata: Metadata = { title: 'Sign up' };
 

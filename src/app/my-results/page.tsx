@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { listMyAttempts } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { ROLES } from '@/lib/roles';
-import { formatDateTime } from '@/lib/format';
-import { AnswerRow, ScoreRing, verdictOf } from '@/components/answer-review';
-import { Badge, EmptyState, LinkButton, PageHeader, StatCard } from '@/components/ui';
+import { listMyAttempts } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { ROLES } from '@shared/roles';
+import { formatDateTime } from '@frontend/lib/format';
+import { AnswerRow, ScoreRing, verdictOf } from '@frontend/components/answer-review';
+import { Badge, EmptyState, LinkButton, PageHeader, StatCard } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'My Results' };
 

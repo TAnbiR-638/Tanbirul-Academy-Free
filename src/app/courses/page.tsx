@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
-import { listCourses } from '@/lib/data';
-import { CourseCard } from '@/components/course-card';
-import { Pagination } from '@/components/pagination';
-import { Button, EmptyState, PageHeader } from '@/components/ui';
+import { listCourses } from '@frontend/lib/data';
+import { CourseCard } from '@frontend/components/course-card';
+import { Pagination } from '@frontend/components/pagination';
+import { Button, EmptyState, PageHeader } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Courses' };
 

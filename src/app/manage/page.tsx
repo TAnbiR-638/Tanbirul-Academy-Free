@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { listStaffCourses } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { ROLES, STAFF_ROLES } from '@/lib/roles';
-import { plural } from '@/lib/format';
-import { ManageNav } from '@/components/manage-nav';
-import { Badge, EmptyState, LinkButton, PageHeader } from '@/components/ui';
-import { canManageBlog } from '@/lib/roles';
+import { listStaffCourses } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { ROLES, STAFF_ROLES } from '@shared/roles';
+import { plural } from '@frontend/lib/format';
+import { ManageNav } from '@frontend/components/manage-nav';
+import { Badge, EmptyState, LinkButton, PageHeader } from '@frontend/components/ui';
+import { canManageBlog } from '@shared/roles';
 
 export const metadata: Metadata = { title: 'Manage courses' };
 

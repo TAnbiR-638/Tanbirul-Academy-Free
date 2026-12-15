@@ -5,7 +5,8 @@ Live site: https://tanbirul-academy.vercel.app
 A learning platform: courses, lessons with video, progress tracking, quizzes (multiple choice and
 written), a blog and an admin panel, for four roles.
 
-One Next.js app holds the pages and the API. It runs on free plans only:
+One Next.js app holds the pages (`frontend/`) and the API (`backend/`), so there is one thing to run and
+one thing to deploy. It runs on free plans only:
 
 | Part | Service | Free plan |
 |---|---|---|
@@ -27,6 +28,9 @@ npm run db:migrate          # creates the tables
 npm run db:seed             # first admin, plus demo content if SEED_DEMO_DATA=true
 npm run dev                 # http://localhost:3000
 ```
+
+Keep `.env` for local values only. The live site reads its values from Vercel, and git ignores every
+`.env` file except the empty template `.env.example`.
 
 ## Put it online
 
@@ -82,7 +86,7 @@ docker run --rm -v "${PWD}:/backup" postgres:18-alpine psql "<direct connection 
 ```
 
 The file contains personal data and password hashes. Keep it private; git ignores `*.sql` outside
-`prisma/migrations`. Images stay in Cloudinary and are not part of it.
+`backend/prisma/migrations`. Images stay in Cloudinary and are not part of it.
 
 ## Who can do what
 
@@ -97,29 +101,40 @@ The file contains personal data and password hashes. Keep it private; git ignore
 Visitors can read the course catalogue and published posts, and sign up as Student. Only an Admin
 can give the other three roles.
 
-Each request is checked twice on the server: the role in `src/server/router.ts`, then ownership in the
+Each request is checked twice on the server: the role in `backend/router.ts`, then ownership in the
 handler. Pages also hide what a role cannot use, but that is only for convenience.
 
 ## Where things are
 
 ```
-prisma/
-  schema.prisma          the data model
-  migrations/            the SQL that creates it
-  seed.ts                first admin and demo content
-  import-from-strapi.ts  one-time import of the old data
-src/
-  app/                   pages, plus /api and /uploads
-  actions/               what forms do when submitted
+frontend/                what visitors see and use
   components/            buttons, forms, editors
-  lib/                   code shared by pages: API client, session, types
-  server/                the backend
-    router.ts            every API route and the roles allowed to use it
-    handlers/            what each route does
-    dto.ts               exactly which fields a response contains
-    grading.ts           quiz scores
+  actions/               what forms do when submitted
+  lib/                   API client, session, types, formatting
+backend/                 the API and the database
+  router.ts              every API route and the roles allowed to use it
+  handlers/              what each route does
+  auth.ts, rules.ts      sign-in tokens and ownership; input checks
+  dto.ts                 exactly which fields a response contains
+  grading.ts             quiz scores
+  prisma/
+    schema.prisma        the data model
+    migrations/          the SQL that creates it
+    seed.ts              first admin, demo and sample content
+    import-from-strapi.ts  one-time import of the old data
+shared/
+  roles.ts               the four roles, used by both sides
+src/
+  app/                   one folder per web address, plus /api and /uploads
+  middleware.ts          sends signed-out visitors to the sign-in page
+public/                  images served as they are
 scripts/                 tests
 ```
+
+Next.js only finds pages and API addresses in `src/app`, so that folder stays there. Its pages use
+`frontend/`, and its two route files pass requests on to `backend/`. Imports say which side they use:
+`@frontend/...`, `@backend/...` or `@shared/...`. The backend never imports from the frontend. The
+frontend reaches the backend in one place, `frontend/lib/api.ts`.
 
 To look at or edit the data directly: `npm run db:studio`. After changing `schema.prisma`:
 `npx prisma migrate dev --name <what-changed>`.

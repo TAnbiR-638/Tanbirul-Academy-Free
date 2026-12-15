@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { LoginForm } from '@/components/login-form';
-import { Alert } from '@/components/ui';
+import { LoginForm } from '@frontend/components/login-form';
+import { Alert } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Log in' };
 

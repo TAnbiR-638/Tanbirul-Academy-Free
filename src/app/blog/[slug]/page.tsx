@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getPublishedPost } from '@/lib/data';
-import { formatDate, toParagraphs } from '@/lib/format';
+import { getPublishedPost } from '@frontend/lib/data';
+import { formatDate, toParagraphs } from '@frontend/lib/format';
 
 export async function generateMetadata({
   params,

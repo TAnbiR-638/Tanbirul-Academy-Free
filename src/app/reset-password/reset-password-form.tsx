@@ -2,9 +2,9 @@
 
 import { useActionState, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { resetPasswordAction } from '@/actions/auth';
-import { Alert, Field } from '@/components/ui';
-import { SubmitButton } from '@/components/submit-button';
+import { resetPasswordAction } from '@frontend/actions/auth';
+import { Alert, Field } from '@frontend/components/ui';
+import { SubmitButton } from '@frontend/components/submit-button';
 
 export function ResetPasswordForm() {
   const searchParams = useSearchParams();

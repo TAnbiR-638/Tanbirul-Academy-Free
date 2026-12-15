@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { requireRole } from '@/lib/session';
-import { canManageBlog, STAFF_ROLES } from '@/lib/roles';
-import { ManageNav } from '@/components/manage-nav';
+import { requireRole } from '@frontend/lib/session';
+import { canManageBlog, STAFF_ROLES } from '@shared/roles';
+import { ManageNav } from '@frontend/components/manage-nav';
 
 /**
  * Everything under /manage is for Admin, Content Manager and Instructor. The

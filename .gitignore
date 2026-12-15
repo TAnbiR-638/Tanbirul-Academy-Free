@@ -18,12 +18,15 @@ Thumbs.db
 *.tsbuildinfo
 
 # Prisma client, created by npm install
-src/generated/
+backend/generated/
 
 # Database backups
 *.sql
-!prisma/migrations/**/*.sql
+!backend/prisma/migrations/**/*.sql
 
 # Local requirements list
 requirement.txt
 .neon
+
+# Private notes
+MY-KEYS-GUIDE.md
