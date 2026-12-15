@@ -55,7 +55,8 @@ For Gmail: `smtp.gmail.com`, port `465`, your address, and an
 [app password](https://support.google.com/accounts/answer/185833). Without these, everything works
 except the reset email.
 
-Every push to GitHub deploys again. A deployment creates or updates the tables and adds the first
+Every push to `main` deploys again; other branches are not built, because only production has the
+database variables. A deployment creates or updates the tables and adds the first
 admin if there is none; it never changes existing data. `vercel.json` runs the app in Singapore, next
 to the database. If you choose another Neon region, change `regions` there too.
 
