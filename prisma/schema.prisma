@@ -1,0 +1,168 @@
+// The whole data model. After a change: npx prisma migrate dev --name <what-changed>
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  admin
+  content_manager
+  instructor
+  student
+}
+
+enum PostStatus {
+  draft
+  published
+}
+
+enum AttemptStatus {
+  graded
+  pending_review
+}
+
+model User {
+  id             Int       @id @default(autoincrement())
+  email          String    @unique
+  username       String    @unique
+  fullName       String
+  password       String // bcrypt hash
+  role           Role
+  resetTokenHash String?   @unique
+  resetExpiresAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  courses     Course[]
+  posts       BlogPost[]
+  enrollments Enrollment[]
+  completions LessonProgress[]
+  attempts    QuizAttempt[]
+}
+
+model Course {
+  id            String   @id @default(cuid())
+  title         String
+  slug          String   @unique
+  description   String   @default("")
+  coverImageUrl String?
+  /// Set only for an uploaded cover: where the stored file is, so it can be deleted.
+  coverFileId   String?
+  ownerId       Int
+  owner         User     @relation(fields: [ownerId], references: [id])
+  createdAt     DateTime @default(now())
+
+  lessons     Lesson[]
+  enrollments Enrollment[]
+  quiz        Quiz?
+
+  @@index([ownerId])
+}
+
+model Lesson {
+  id       String  @id @default(cuid())
+  title    String
+  content  String  @default("")
+  videoUrl String?
+  order    Int
+  courseId String
+  course   Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  completions LessonProgress[]
+
+  @@index([courseId])
+}
+
+model Enrollment {
+  id         String   @id @default(cuid())
+  studentId  Int
+  student    User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId   String
+  course     Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  enrolledAt DateTime @default(now())
+
+  // One row per student and course, guaranteed by the database: a double click
+  // cannot enroll twice.
+  @@unique([studentId, courseId])
+  @@index([courseId])
+}
+
+/// One row per completed lesson. Percentages are always derived from these rows.
+model LessonProgress {
+  id          String   @id @default(cuid())
+  studentId   Int
+  student     User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completedAt DateTime @default(now())
+
+  @@unique([studentId, lessonId])
+  @@index([lessonId])
+}
+
+model Quiz {
+  id           String @id @default(cuid())
+  title        String
+  passingScore Int    @default(60)
+  /// The question list with its answer key; always saved as a whole.
+  questions    Json
+  courseId     String @unique
+  course       Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  attempts QuizAttempt[]
+}
+
+model QuizAttempt {
+  id             String        @id @default(cuid())
+  studentId      Int
+  student        User          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  quizId         String
+  quiz           Quiz          @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  score          Int
+  totalQuestions Int
+  percentage     Int
+  /// The graded answers, with a copy of each question as it was when submitted.
+  answers        Json
+  status         AttemptStatus
+  submittedAt    DateTime      @default(now())
+  gradedAt       DateTime?
+
+  @@index([studentId])
+  @@index([quizId])
+}
+
+model BlogPost {
+  id            String     @id @default(cuid())
+  title         String
+  slug          String     @unique
+  excerpt       String     @default("")
+  body          String
+  coverImageUrl String?
+  status        PostStatus @default(draft)
+  publishedDate DateTime?
+  authorId      Int
+  author        User       @relation(fields: [authorId], references: [id])
+  updatedAt     DateTime   @updatedAt
+
+  @@index([status, publishedDate])
+  @@index([authorId])
+}
+
+/// Uploaded covers while no Cloudinary account is configured.
+model StoredImage {
+  name String @id
+  mime String
+  data Bytes
+}
+
+/// Attempt counters for sign-in and password reset. Serverless functions share no
+/// memory, so the count has to live in the database.
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime @db.Timestamptz(3)
+}

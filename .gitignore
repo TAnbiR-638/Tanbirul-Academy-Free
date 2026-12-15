@@ -1,0 +1,28 @@
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+
+.env
+.env.*
+!.env.example
+
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vercel
+.idea/
+.vscode/
+*.tsbuildinfo
+
+# Prisma client, created by npm install
+src/generated/
+
+# Database backups
+*.sql
+!prisma/migrations/**/*.sql
+
+# Local requirements list
+requirement.txt
