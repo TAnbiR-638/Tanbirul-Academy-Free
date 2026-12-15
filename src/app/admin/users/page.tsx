@@ -6,6 +6,7 @@ import { ROLES } from '@shared/roles';
 import { formatDate } from '@frontend/lib/format';
 import { deleteUserAction } from '@frontend/actions/admin';
 import { ActionForm } from '@frontend/components/action-form';
+import { EditName } from '@frontend/components/edit-name';
 import { RoleSelect } from '@frontend/components/role-select';
 import { CreateUserForm } from '@frontend/components/create-user-form';
 import { Badge, Button, EmptyState, PageHeader } from '@frontend/components/ui';
@@ -29,7 +30,7 @@ export default async function AdminUsersPage({
 
       <PageHeader
         title="Users & Roles"
-        description="Add teachers and students, promote a Content Manager, change anyone's role, or remove an account."
+        description="Add teachers and students, promote a Content Manager, change anyone's name or role, or remove an account."
       />
 
       <div className="mb-6">
@@ -98,12 +99,15 @@ export default async function AdminUsersPage({
                       <td className="px-5 py-4 text-slate-500 dark:text-slate-400">{formatDate(user.createdAt)}</td>
 
                       <td className="px-5 py-4">
-                        <RoleSelect
-                          userId={user.id}
-                          currentRole={user.role}
-                          disabled={isMe}
-                          disabledHint="You cannot change your own role"
-                        />
+                        <div className="flex flex-wrap items-center gap-2">
+                          <RoleSelect
+                            userId={user.id}
+                            currentRole={user.role}
+                            disabled={isMe}
+                            disabledHint="You cannot change your own role"
+                          />
+                          <EditName userId={user.id} currentName={user.fullName || user.username} />
+                        </div>
                       </td>
 
                       <td className="px-5 py-4">

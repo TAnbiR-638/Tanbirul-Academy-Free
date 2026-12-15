@@ -147,7 +147,7 @@ With the app and Docker running, and the admin from `.env` in the database:
 API_URL=http://localhost:3000/api SITE_URL=http://localhost:3000 ADMIN_PASSWORD=<SEED_ADMIN_PASSWORD> npm test
 ```
 
-74 API tests and 27 page tests. They create their own accounts and courses and delete them afterwards.
+75 API tests and 27 page tests. They create their own accounts and courses and delete them afterwards.
 
 ## Limits worth knowing
 

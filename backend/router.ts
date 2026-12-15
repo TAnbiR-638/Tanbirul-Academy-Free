@@ -65,6 +65,7 @@ const ROUTES: [method: string, path: string, access: Access, handler: Handler][]
   ['GET', '/admin-panel/stats', ADMIN, admin.stats],
   ['GET', '/admin-panel/users', ADMIN, admin.users],
   ['POST', '/admin-panel/users', ADMIN, admin.createUser],
+  ['PUT', '/admin-panel/users/:id', ADMIN, admin.updateUserName],
   ['PUT', '/admin-panel/users/:id/role', ADMIN, admin.updateUserRole],
   ['DELETE', '/admin-panel/users/:id', ADMIN, admin.deleteUser],
 ];

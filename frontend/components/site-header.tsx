@@ -4,6 +4,7 @@ import { logoutAction } from '@frontend/actions/auth';
 import { getSession } from '@frontend/lib/session';
 import { ROLE_LABELS, ROLES, canManageBlog, isAdmin, isStaff, isStudent } from '@shared/roles';
 import type { Role } from '@shared/roles';
+import { LogoMark } from './logo';
 import { ThemeToggle } from './theme-toggle';
 import { SubmitButton } from './submit-button';
 
@@ -40,14 +41,7 @@ export async function SiteHeader() {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3.5">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          <span
-            className="grid h-9 w-9 place-items-center rounded-xl text-sm font-bold text-white shadow-brand"
-            style={{
-              background: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)',
-            }}
-          >
-            TA
-          </span>
+          <LogoMark className="h-9 w-9 rounded-xl shadow-brand" />
           <span
             className="text-base font-semibold text-slate-900 dark:text-teal-50"
             style={{ fontFamily: 'Space Grotesk, sans-serif' }}

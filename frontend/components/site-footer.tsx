@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { LogoMark } from './logo';
+
 export function SiteFooter() {
   return (
     <footer style={{ background: '#030a09', borderTop: '1px solid rgba(20,184,166,0.15)' }}>
@@ -9,15 +11,7 @@ export function SiteFooter() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5">
-              <span
-                className="grid h-9 w-9 place-items-center rounded-xl text-sm font-bold text-white"
-                style={{
-                  background: 'linear-gradient(135deg, #14b8a6, #0d9488)',
-                  boxShadow: '0 0 16px rgba(20,184,166,0.35)',
-                }}
-              >
-                TA
-              </span>
+              <LogoMark className="h-9 w-9" />
               <span style={{ fontFamily: 'Space Grotesk, sans-serif', color: '#f0fdfa', fontWeight: 600 }}>
                 Tanbirul <span style={{ color: '#2dd4bf' }}>Academy</span>
               </span>

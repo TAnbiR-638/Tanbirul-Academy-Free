@@ -37,6 +37,25 @@ export async function updateUserRoleAction(_prev: ActionState, formData: FormDat
   return { ok: true, message: 'Role updated' };
 }
 
+export async function updateUserNameAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireRole([ROLES.ADMIN]);
+
+  const userId = asString(formData.get('userId'));
+  const fullName = asString(formData.get('fullName'));
+
+  if (!userId) return { ok: false, message: 'Missing user reference' };
+  if (!fullName) return { ok: false, message: 'A name is required' };
+
+  try {
+    await apiFetch(`/admin-panel/users/${userId}`, { method: 'PUT', body: { fullName } });
+  } catch (error) {
+    return failure(error, 'Could not change the name');
+  }
+
+  refreshPages();
+  return { ok: true, message: 'Name updated' };
+}
+
 export async function deleteUserAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireRole([ROLES.ADMIN]);
 
