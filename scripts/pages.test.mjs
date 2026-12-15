@@ -356,6 +356,7 @@ describe('Staff pages', () => {
   test('admin: dashboard, user list and user search', async () => {
     expectPage(await open('/admin', T.admin), 'admin', 'Users by role');
     expectPage(await open('/admin/users', T.admin), 'users', email('learner'));
+    expectPage(await open('/admin/users', T.admin), 'edit button', 'Edit the name of Page learner');
     const search = await open(`/admin/users?q=${encodeURIComponent(email('teacher2'))}`, T.admin);
     expectPage(search, 'search', email('teacher2'));
     assert.ok(!search.html.includes(email('learner')), 'others filtered out');

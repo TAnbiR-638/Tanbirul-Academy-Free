@@ -1,8 +1,8 @@
-import { getSession } from '@/lib/session';
-import { homePathFor } from '@/lib/roles';
-import { listCourses, listPublishedPosts } from '@/lib/data';
-import { formatDate } from '@/lib/format';
-import { CourseCard } from '@/components/course-card';
+import { getSession } from '@frontend/lib/session';
+import { homePathFor } from '@shared/roles';
+import { listCourses, listPublishedPosts } from '@frontend/lib/data';
+import { formatDate } from '@frontend/lib/format';
+import { CourseCard } from '@frontend/components/course-card';
 import Link from 'next/link';
 
 export default async function HomePage() {

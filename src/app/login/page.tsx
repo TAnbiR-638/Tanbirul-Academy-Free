@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { LoginForm } from '@/components/login-form';
-import { Alert } from '@/components/ui';
+import { LogoMark } from '@frontend/components/logo';
+import { LoginForm } from '@frontend/components/login-form';
+import { Alert } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Log in' };
 
@@ -18,14 +19,7 @@ export default async function LoginPage({
       <div className="w-full max-w-md">
         {/* Brand mark */}
         <div className="mb-8 text-center">
-          <div
-            className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl text-lg font-bold text-white shadow-brand"
-            style={{
-              background: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)',
-            }}
-          >
-            TA
-          </div>
+          <LogoMark className="mx-auto mb-4 h-14 w-14 rounded-2xl shadow-brand" />
           <h1
             className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
             style={{ fontFamily: 'Space Grotesk, sans-serif' }}

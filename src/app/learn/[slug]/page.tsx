@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
-import { getMyCourseProgress } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { ROLES } from '@/lib/roles';
-import { formatDateTime } from '@/lib/format';
-import { ProgressBar } from '@/components/progress-bar';
-import { Badge, Card, LinkButton, PageHeader } from '@/components/ui';
+import { getMyCourseProgress } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { ROLES } from '@shared/roles';
+import { formatDateTime } from '@frontend/lib/format';
+import { ProgressBar } from '@frontend/components/progress-bar';
+import { Badge, Card, LinkButton, PageHeader } from '@frontend/components/ui';
 
 export async function generateMetadata({
   params,

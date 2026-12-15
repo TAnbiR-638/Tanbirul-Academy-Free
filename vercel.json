@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "git": {
+    "deploymentEnabled": { "**": false, "main": true }
+  },
   "buildCommand": "prisma migrate deploy && npm run db:seed && npm run build",
   "regions": [
     "sin1"

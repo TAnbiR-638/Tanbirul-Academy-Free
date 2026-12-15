@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getPostForEditor } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { BLOG_ROLES } from '@/lib/roles';
-import { formatDate } from '@/lib/format';
-import { deleteBlogPostAction } from '@/actions/blog';
-import { ActionForm } from '@/components/action-form';
-import { BlogForm } from '@/components/blog-form';
-import { Badge, Card, PageHeader } from '@/components/ui';
+import { getPostForEditor } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { BLOG_ROLES } from '@shared/roles';
+import { formatDate } from '@frontend/lib/format';
+import { deleteBlogPostAction } from '@frontend/actions/blog';
+import { ActionForm } from '@frontend/components/action-form';
+import { BlogForm } from '@frontend/components/blog-form';
+import { Badge, Card, PageHeader } from '@frontend/components/ui';
 
 export async function generateMetadata({
   params,

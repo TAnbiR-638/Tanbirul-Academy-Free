@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tanbirul Academy">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f3d39" />
+      <stop offset="1" stop-color="#041514" />
+    </linearGradient>
+    <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="26" y1="44" x2="56" y2="30">
+      <stop offset="0" stop-color="#2dd4bf" />
+      <stop offset="1" stop-color="#bef264" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#tile)" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.3" fill="none" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1.5" />
+  <path d="M11.5 15H38.5L34.9 23H30.15L18 50H9L21.15 23H7.9Z" fill="#ffffff" stroke="#ffffff" stroke-linejoin="round" />
+  <path d="M41.5 15L57.25 50H48.25L45.1 43H24.4L27.55 36H41.95L37 25Z" fill="url(#a)" stroke="url(#a)" stroke-linejoin="round" />
+</svg>

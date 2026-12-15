@@ -1,4 +1,4 @@
-import { db } from '@/server/db';
+import { db } from '@backend/db';
 
 /** Serves the covers that are kept in the database (no Cloudinary configured). */
 export async function GET(_request: Request, { params }: { params: Promise<{ file: string }> }) {

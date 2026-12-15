@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 
-import { getLesson, getMyCourseProgress } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { ROLES } from '@/lib/roles';
-import { toEmbedUrl, toParagraphs } from '@/lib/format';
-import { LessonCompleteToggle } from '@/components/lesson-complete-toggle';
+import { getLesson, getMyCourseProgress } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { ROLES } from '@shared/roles';
+import { toEmbedUrl, toParagraphs } from '@frontend/lib/format';
+import { LessonCompleteToggle } from '@frontend/components/lesson-complete-toggle';
 
 export async function generateMetadata({
   params,

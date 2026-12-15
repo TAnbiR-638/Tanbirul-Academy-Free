@@ -1,5 +1,5 @@
-import { MAX_UPLOAD_BYTES } from '@/server/images';
-import { handleApi, visitorIp } from '@/server/router';
+import { MAX_UPLOAD_BYTES } from '@backend/images';
+import { handleApi, visitorIp } from '@backend/router';
 
 const fail = (status: number, message: string) => Response.json({ data: null, error: { status, message } }, { status });
 
@@ -11,7 +11,7 @@ const readBody = async (request: Request): Promise<unknown> => {
 
 /**
  * The HTTP address of the API. The site's own pages call the same code directly
- * (src/lib/api.ts). Only the Authorization header signs a request in here, never the
+ * (frontend/lib/api.ts). Only the Authorization header signs a request in here, never the
  * cookie, so another website cannot make a visitor's browser act for them.
  */
 const handle = async (request: Request) => {

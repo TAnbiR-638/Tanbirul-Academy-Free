@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { SiteHeader } from '@/components/site-header';
-import { SiteFooter } from '@/components/site-footer';
-import { ThemeProvider } from '@/components/theme-provider';
+import { SiteHeader } from '@frontend/components/site-header';
+import { SiteFooter } from '@frontend/components/site-footer';
+import { ThemeProvider } from '@frontend/components/theme-provider';
 import './globals.css';
 
 export const metadata: Metadata = {

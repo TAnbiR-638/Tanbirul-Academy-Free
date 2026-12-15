@@ -843,6 +843,20 @@ describe('8. Admin panel', () => {
     assert.equal(res.body.data[0].role, 'content_manager');
   });
 
+  test('only an admin changes a name, and only the name changes', async () => {
+    const rename = (token, fullName, id = A.stu2.id) => api('PUT', `/admin-panel/users/${id}`, { token, body: { fullName, role: 'admin', email: email('stolen') } });
+    for (const actor of [A.cm, A.inst, A.stu2, {}]) expectStatus(await rename(actor.token, 'Nope'), 403, 'not an admin');
+
+    const res = await rename(A.admin.token, `  Renamed ${RUN} `);
+    expectStatus(res, 200);
+    const { fullName, role, email: address } = res.body.data;
+    assert.deepEqual([fullName, role, address], [`Renamed ${RUN}`, 'student', A.stu2.email]);
+
+    for (const bad of ['', '   ', undefined, 'n'.repeat(101)]) expectStatus(await rename(A.admin.token, bad), 400, `name ${bad}`);
+    expectStatus(await rename(A.admin.token, 'X', 99999999), 404, 'unknown user');
+    expectStatus(await rename(A.admin.token, 'X', 'abc'), 400, 'impossible id');
+  });
+
   test('an admin cannot change their own role or delete themselves; bad input refused', async () => {
     expectStatus(await api('PUT', `/admin-panel/users/${A.admin.id}/role`, { token: A.admin.token, body: { role: 'student' } }), 400, 'own role');
     expectStatus(await api('DELETE', `/admin-panel/users/${A.admin.id}`, { token: A.admin.token }), 400, 'delete self');

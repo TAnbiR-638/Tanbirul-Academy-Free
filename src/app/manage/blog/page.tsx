@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { listEditablePosts } from '@/lib/data';
-import { requireRole } from '@/lib/session';
-import { BLOG_ROLES, ROLES } from '@/lib/roles';
-import { formatDate } from '@/lib/format';
-import { setBlogStatusAction, deleteBlogPostAction } from '@/actions/blog';
-import { ActionForm } from '@/components/action-form';
-import { Badge, EmptyState, LinkButton, PageHeader } from '@/components/ui';
+import { listEditablePosts } from '@frontend/lib/data';
+import { requireRole } from '@frontend/lib/session';
+import { BLOG_ROLES, ROLES } from '@shared/roles';
+import { formatDate } from '@frontend/lib/format';
+import { setBlogStatusAction, deleteBlogPostAction } from '@frontend/actions/blog';
+import { ActionForm } from '@frontend/components/action-form';
+import { Badge, EmptyState, LinkButton, PageHeader } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Blog editor' };
 

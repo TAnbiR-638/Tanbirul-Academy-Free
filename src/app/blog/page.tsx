@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
-import { listPublishedPosts } from '@/lib/data';
-import { formatDate } from '@/lib/format';
-import { Pagination } from '@/components/pagination';
-import { EmptyState, PageHeader } from '@/components/ui';
+import { listPublishedPosts } from '@frontend/lib/data';
+import { formatDate } from '@frontend/lib/format';
+import { Pagination } from '@frontend/components/pagination';
+import { EmptyState, PageHeader } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Blog' };
 

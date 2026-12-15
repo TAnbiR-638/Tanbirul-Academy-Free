@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getCourse, getMyCourseProgress } from '@/lib/data';
-import { getSession } from '@/lib/session';
-import { canManageCourse } from '@/lib/can';
-import { isStudent } from '@/lib/roles';
-import { plural, toParagraphs } from '@/lib/format';
-import { EnrollButton } from '@/components/enroll-button';
-import { ProgressBar } from '@/components/progress-bar';
-import { Badge, Card, LinkButton } from '@/components/ui';
+import { getCourse, getMyCourseProgress } from '@frontend/lib/data';
+import { getSession } from '@frontend/lib/session';
+import { canManageCourse } from '@frontend/lib/can';
+import { isStudent } from '@shared/roles';
+import { plural, toParagraphs } from '@frontend/lib/format';
+import { EnrollButton } from '@frontend/components/enroll-button';
+import { ProgressBar } from '@frontend/components/progress-bar';
+import { Badge, Card, LinkButton } from '@frontend/components/ui';
 
 export async function generateMetadata({
   params,

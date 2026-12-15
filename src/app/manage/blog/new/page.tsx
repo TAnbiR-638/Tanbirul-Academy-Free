@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
-import { requireRole } from '@/lib/session';
-import { BLOG_ROLES } from '@/lib/roles';
-import { BlogForm } from '@/components/blog-form';
-import { Card, PageHeader } from '@/components/ui';
+import { requireRole } from '@frontend/lib/session';
+import { BLOG_ROLES } from '@shared/roles';
+import { BlogForm } from '@frontend/components/blog-form';
+import { Card, PageHeader } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'Write a post' };
 

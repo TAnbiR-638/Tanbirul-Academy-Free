@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
-import { requireRole } from '@/lib/session';
-import { STAFF_ROLES } from '@/lib/roles';
-import { CourseForm } from '@/components/course-form';
-import { Card, PageHeader } from '@/components/ui';
+import { requireRole } from '@frontend/lib/session';
+import { STAFF_ROLES } from '@shared/roles';
+import { CourseForm } from '@frontend/components/course-form';
+import { Card, PageHeader } from '@frontend/components/ui';
 
 export const metadata: Metadata = { title: 'New course' };
 
