@@ -11,7 +11,7 @@ const ALL_ROLES = Object.values(ROLES) as Role[];
 
 /**
  * Admin-only: add an account directly - a teacher, a student, a content manager
- * or another admin. Public sign-up only offers Student / Instructor; this form
+ * or another admin. Public sign-up only makes Students; this form
  * can hand out any role because only an Admin can reach it (and the API
  * route behind it is admin-only too).
  */

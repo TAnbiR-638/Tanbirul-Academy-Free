@@ -26,3 +26,4 @@ src/generated/
 
 # Local requirements list
 requirement.txt
+.neon

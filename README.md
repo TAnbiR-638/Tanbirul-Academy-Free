@@ -92,8 +92,8 @@ The file contains personal data and password hashes. Keep it private; git ignore
 | Enroll, complete lessons, take quizzes | - | - | - | Yes |
 | Manage users and roles, see statistics | Yes | - | - | - |
 
-Visitors can read the course catalogue and published posts, and sign up as Student or Instructor. Only
-an Admin can give the other two roles.
+Visitors can read the course catalogue and published posts, and sign up as Student. Only an Admin
+can give the other three roles.
 
 Each request is checked twice on the server: the role in `src/server/router.ts`, then ownership in the
 handler. Pages also hide what a role cannot use, but that is only for convenience.

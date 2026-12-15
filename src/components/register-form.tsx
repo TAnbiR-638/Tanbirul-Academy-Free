@@ -3,7 +3,6 @@
 import { useActionState, useState } from 'react';
 
 import { registerAction } from '@/actions/auth';
-import { ROLES } from '@/lib/roles';
 import { Alert, Field } from './ui';
 import { SubmitButton } from './submit-button';
 
@@ -67,27 +66,6 @@ export function RegisterForm() {
           </button>
         </div>
       </Field>
-
-      <fieldset>
-        <legend className="field-label">I am joining to</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-300 bg-white p-3 text-sm shadow-sm transition hover:border-brand-400 has-checked:border-brand-500 has-checked:bg-brand-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-500 dark:has-checked:bg-brand-900/20">
-            <input type="radio" name="role" value={ROLES.STUDENT} defaultChecked className="mt-0.5" />
-            <span>
-              <span className="block font-medium text-slate-900 dark:text-white">Learn</span>
-              <span className="text-xs text-slate-600 dark:text-slate-400">Enroll in courses and take quizzes</span>
-            </span>
-          </label>
-
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-300 bg-white p-3 text-sm shadow-sm transition hover:border-brand-400 has-checked:border-brand-500 has-checked:bg-brand-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-500 dark:has-checked:bg-brand-900/20">
-            <input type="radio" name="role" value={ROLES.INSTRUCTOR} className="mt-0.5" />
-            <span>
-              <span className="block font-medium text-slate-900 dark:text-white">Teach</span>
-              <span className="text-xs text-slate-600 dark:text-slate-400">Create your own courses and lessons</span>
-            </span>
-          </label>
-        </div>
-      </fieldset>
 
       {state && !state.ok ? <Alert tone="error">{state.message}</Alert> : null}
 

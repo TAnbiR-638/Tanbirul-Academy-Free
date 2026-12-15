@@ -5,7 +5,6 @@ import { redirect } from 'next/navigation';
 
 import { ApiError, AUTH_COOKIE, apiFetch } from '@/lib/api';
 import { SESSION_COOKIE_OPTIONS } from '@/lib/session';
-import { SIGNUP_ROLES, type Role } from '@/lib/roles';
 import type { ActionState, SessionUser } from '@/lib/types';
 
 type AuthResponse = { jwt: string; user: SessionUser };
@@ -65,7 +64,6 @@ export async function registerAction(_prev: ActionState, formData: FormData): Pr
   const fullName = asString(formData.get('fullName'));
   const email = asString(formData.get('email'));
   const password = asString(formData.get('password'));
-  const role = asString(formData.get('role')) as Role;
 
   if (!fullName || !email || !password) {
     return { ok: false, message: 'Name, email and password are all required' };
@@ -73,17 +71,12 @@ export async function registerAction(_prev: ActionState, formData: FormData): Pr
   if (password.length < 8) {
     return { ok: false, message: 'Password must be at least 8 characters' };
   }
-  // The API rejects admin / content_manager here too - this is only so the
-  // user gets a message instead of a raw 400.
-  if (!SIGNUP_ROLES.includes(role)) {
-    return { ok: false, message: 'Choose whether you are joining to learn or to teach' };
-  }
 
   try {
     const auth = await apiFetch<AuthResponse>('/account/register', {
       method: 'POST',
       auth: false,
-      body: { fullName, email, password, role },
+      body: { fullName, email, password },
     });
 
     await storeToken(auth.jwt);

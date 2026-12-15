@@ -54,12 +54,19 @@ const expectStatus = (res, status, label = '') =>
 
 const email = (name) => `${name}.${RUN}@test.tanbirul.local`;
 
-/** Signs up through the public route and returns { token, id, email }. */
+/**
+ * Signs up through the public route and returns { token, id, email }. Sign-up only makes
+ * Students, so the admin gives any other role. The JWT identifies the user and the role is
+ * read per request, so the same token carries the new role immediately.
+ */
 async function signUp(name, role) {
   const res = await api('POST', '/account/register', {
-    body: { fullName: `${name} ${RUN}`, email: email(name), password: PASSWORD, role },
+    body: { fullName: `${name} ${RUN}`, email: email(name), password: PASSWORD },
   });
   expectStatus(res, 201, `register ${name}`);
+  if (role !== 'student') {
+    expectStatus(await api('PUT', `/admin-panel/users/${res.body.user.id}/role`, { token: A.admin.token, body: { role } }), 200, `make ${name} ${role}`);
+  }
   return { token: res.body.jwt, id: res.body.user.id, email: email(name) };
 }
 
@@ -73,14 +80,8 @@ before(async () => {
   expectStatus(login, 200, 'admin login');
   A.admin = { token: login.body.jwt, id: login.body.user.id };
 
-  // Content managers can only be granted by an admin: sign up, then promote.
-  // The JWT identifies the user, the role is read per request, so the same
-  // token carries the new role immediately.
-  A.cm = await signUp('cm', 'instructor');
-  A.cm2 = await signUp('cmtwo', 'instructor');
-  for (const u of [A.cm, A.cm2]) {
-    expectStatus(await api('PUT', `/admin-panel/users/${u.id}/role`, { token: A.admin.token, body: { role: 'content_manager' } }), 200);
-  }
+  A.cm = await signUp('cm', 'content_manager');
+  A.cm2 = await signUp('cmtwo', 'content_manager');
   A.inst = await signUp('inst', 'instructor');
   A.inst2 = await signUp('insttwo', 'instructor');
   A.stu = await signUp('stu', 'student');
@@ -142,8 +143,8 @@ describe('1. Authentication', () => {
     created.users.push({ id: res.body.user.id });
   });
 
-  test('sign-up cannot self-assign admin or content_manager', async () => {
-    for (const role of ['admin', 'content_manager', 'superuser', '']) {
+  test('sign-up cannot self-assign any role but student', async () => {
+    for (const role of ['admin', 'content_manager', 'instructor', 'superuser', '', null, ['student']]) {
       const res = await api('POST', '/account/register', {
         body: { fullName: 'Hacker', email: email(`hack${role}`), password: PASSWORD, role },
       });

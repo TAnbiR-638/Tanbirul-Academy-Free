@@ -1,6 +1,10 @@
 import type { Question } from '../src/server/grading';
 
-/** Demo content, so a fresh install has something to look at (SEED_DEMO_DATA=true). */
+/**
+ * Courses, quizzes and posts, so a fresh install has something to look at.
+ * SEED_DEMO_DATA=true adds them with the demo accounts below; SEED_SAMPLE_CONTENT=true
+ * adds them without those accounts, owned by the first admin.
+ */
 
 const mcq = (prompt: string, options: string[], correctIndex: number, explanation: string): Question => ({
   type: 'mcq',
@@ -170,6 +174,17 @@ We do not do that. Instead every completed lesson is a row: (student, lesson, co
 The reason is drift. A stored counter has to be corrected when a lesson is deleted, when a course gains a lesson, when a request is retried, when two tabs submit at once. A derived number cannot drift, because there is nothing to keep in sync - the rows are the truth.
 
 It also gives us the "which lessons are done" list for free, which is what the lesson sidebar needs anyway.`,
+    status: 'published',
+  },
+  {
+    title: 'Three habits that help you finish a course',
+    slug: 'three-habits-that-help-you-finish-a-course',
+    excerpt: 'Starting is easy. These small habits make it more likely that you reach the last lesson.',
+    body: `Pick a fixed time. Twenty minutes at the same hour every day is easier to keep than three hours whenever you feel like it.
+
+Write before you move on. After each lesson, close it and write two sentences about what you learned. If you cannot, read it once more - that costs less than finding the gap in the quiz.
+
+Use the quiz as a check, not a verdict. Read the explanation for every question you missed, go back to that lesson, and try again.`,
     status: 'published',
   },
   {

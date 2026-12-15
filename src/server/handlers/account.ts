@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { after } from 'next/server';
 
-import { ROLE_LABELS, SIGNUP_ROLES, type Role } from '@/lib/roles';
+import { ROLES } from '@/lib/roles';
 import { createAccount, hashPassword } from '../accounts';
 import { issueToken, limitAttempts } from '../auth';
 import { db, type Account } from '../db';
@@ -26,12 +26,11 @@ const signedIn = async (user: Account, status = 200): Promise<Reply> => ({
 
 export const register: Handler = async ({ body }) => {
   const input = accountInput(body);
-  // Only an admin can grant admin / content_manager, from the admin panel.
-  const role = trimmed(body.role) as Role;
-  if (!SIGNUP_ROLES.includes(role)) {
-    throw badRequest(`Choose one of: ${SIGNUP_ROLES.map((entry) => ROLE_LABELS[entry]).join(', ')}`);
+  // Every other role is given by an admin, from the admin panel.
+  if (body.role !== undefined && body.role !== ROLES.STUDENT) {
+    throw badRequest('You can only sign up as a student');
   }
-  return signedIn(await createAccount(input, role), 201);
+  return signedIn(await createAccount(input, ROLES.STUDENT), 201);
 };
 
 export const login: Handler = async ({ body, ip }) => {

@@ -26,7 +26,7 @@ export default function RegisterPage() {
             Create your account
           </h1>
           <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-            Pick the role you need — an admin can always move you later.
+            Enroll in courses, track your progress and take quizzes.
           </p>
         </div>
 

@@ -123,10 +123,9 @@ before(async () => {
   T.admin = login.body.jwt;
 
   for (const [name, role] of [['manager', 'content_manager'], ['teacher', 'instructor'], ['teacher2', 'instructor'], ['learner', 'student'], ['outsider', 'student']]) {
-    const signup = role === 'content_manager' ? 'instructor' : role;
-    const res = await must('POST', '/account/register', { body: { fullName: `Page ${name}`, email: email(name), password: PASSWORD, role: signup } });
+    const res = await must('POST', '/account/register', { body: { fullName: `Page ${name}`, email: email(name), password: PASSWORD } });
     userIds.push(res.user.id);
-    if (signup !== role) await must('PUT', `/admin-panel/users/${res.user.id}/role`, { token: T.admin, body: { role } });
+    if (role !== 'student') await must('PUT', `/admin-panel/users/${res.user.id}/role`, { token: T.admin, body: { role } });
     T[name] = res.jwt;
   }
 
@@ -373,10 +372,9 @@ describe('Staff pages', () => {
 // ===================================================== forms ===================
 describe('Forms', () => {
   test('register: creates the account, signs in, and refuses bad input', async () => {
-    const values = { fullName: 'Form Person', email: email('form'), password: PASSWORD, role: 'student' };
+    const values = { fullName: 'Form Person', email: email('form'), password: PASSWORD };
     for (const [label, extra, message] of [
       ['short password', { password: 'short' }, 'at least 8 characters'],
-      ['forged role', { role: 'admin' }, 'learn or to teach'],
       ['taken email', { email: email('learner') }, 'already exists'],
     ]) {
       const res = await submit('/register', 'fullName', { ...values, ...extra });
@@ -384,7 +382,8 @@ describe('Forms', () => {
       assert.equal(tokenFrom(res.cookies), undefined, `${label}: no session`);
     }
 
-    const ok = await submit('/register', 'fullName', values);
+    // A role added to the form by hand is ignored.
+    const ok = await submit('/register', 'fullName', { ...values, role: 'admin' });
     expectRedirect(ok, 'register', '/dashboard');
     const token = tokenFrom(ok.cookies);
     assert.ok(ok.cookies.some((c) => c.startsWith('ta_token=') && /httponly/i.test(c)), 'cookie is httpOnly');

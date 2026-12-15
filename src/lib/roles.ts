@@ -18,9 +18,6 @@ export const ROLE_LABELS: Record<Role, string> = {
 export const STAFF_ROLES: Role[] = [ROLES.ADMIN, ROLES.CONTENT_MANAGER, ROLES.INSTRUCTOR];
 export const BLOG_ROLES: Role[] = [ROLES.ADMIN, ROLES.CONTENT_MANAGER];
 
-/** Roles a visitor may pick on the sign-up form (the API enforces this too). */
-export const SIGNUP_ROLES: Role[] = [ROLES.STUDENT, ROLES.INSTRUCTOR];
-
 export const isStaff = (role?: Role | null) => !!role && STAFF_ROLES.includes(role);
 export const canManageBlog = (role?: Role | null) => !!role && BLOG_ROLES.includes(role);
 export const isAdmin = (role?: Role | null) => role === ROLES.ADMIN;
